@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     //alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp") version "2.0.0-1.0.21" // Match this version with your Kotlin version
 }
 
 android {
@@ -41,6 +42,7 @@ android {
 }
 
 dependencies {
+    val roomVersion = "2.6.1" // Use the latest stable version
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -64,4 +66,13 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     //debugImplementation(libs.androidx.ui.tooling)
     //debugImplementation(libs.androidx.ui.test.manifest)
+    // Retrofit core library
+    implementation(libs.retrofit)
+
+    // Converter factory to parse JSON into Kotlin objects automatically
+    implementation(libs.converter.gson)
+
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.ktx) // Kotlin Extensions
 }
