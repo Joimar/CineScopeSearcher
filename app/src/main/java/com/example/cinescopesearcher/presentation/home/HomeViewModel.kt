@@ -51,11 +51,7 @@ class HomeViewModel(private val getPopularMoviesUseCase: GetPopularMoviesUseCase
             //return super.create(modelClass)
             if (modelClass.isAssignableFrom(HomeViewModel::class.java))
             {
-                val repository: MovieRepository = MovieRepositoryImpl()
-
-                val getPopularMoviesUseCase = GetPopularMoviesUseCase(repository)
-
-                return modelClass.getConstructor(GetPopularMoviesUseCase::class.java).newInstance(getPopularMoviesUseCase)
+                return HomeViewModel(getPopularMoviesUseCase) as T
             }
             throw IllegalArgumentException("Classe ViewModel desconhecida")
         }

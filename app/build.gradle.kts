@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     //alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp") version "2.0.0-1.0.21" // Match this version with your Kotlin version
+    id("com.google.devtools.ksp") version "2.0.21-1.0.28"
 }
 
 android {
@@ -73,6 +73,10 @@ dependencies {
     implementation(libs.converter.gson)
 
     implementation(libs.androidx.room.runtime)
-    ksp(libs.androidx.room.compiler)
+
     implementation(libs.androidx.room.ktx) // Kotlin Extensions
+    ksp("androidx.room:room-compiler:2.6.1")
+
+    implementation(libs.logging.interceptor)
+
 }
