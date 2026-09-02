@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.appcompat)
     val roomVersion = "2.6.1" // Use the latest stable version
 
     implementation(libs.androidx.core.ktx)
@@ -78,5 +79,6 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation(libs.logging.interceptor)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 
 }

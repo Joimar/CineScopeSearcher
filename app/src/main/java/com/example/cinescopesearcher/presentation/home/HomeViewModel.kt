@@ -22,7 +22,8 @@ class HomeViewModel(private val getPopularMoviesUseCase: GetPopularMoviesUseCase
 
     init
     {
-        fetchHomeData()
+        //fetchHomeData()
+        fetchPopularMovies()
     }
 
     fun fetchHomeData()
@@ -31,6 +32,7 @@ class HomeViewModel(private val getPopularMoviesUseCase: GetPopularMoviesUseCase
             _uiState.value = HomeUiState.Loading
 
             // Coleta os dados vindo do UseCase/Repository (SSOT)
+
             getPopularMoviesUseCase()
                 .catch { exception ->
                     _uiState.value = HomeUiState.Error(
@@ -40,6 +42,23 @@ class HomeViewModel(private val getPopularMoviesUseCase: GetPopularMoviesUseCase
                 .collect{ movies ->
                     _uiState.value = HomeUiState.Success(popularMovies = movies)
 
+            }
+        }
+    }
+
+    fun fetchPopularMovies()
+    {
+        viewModelScope.launch {
+            _uiState.value = HomeUiState.Loading
+            try
+            {
+                // Chama o UseCase que sincroniza a API com o Room e expõe o Flow
+                getPopularMoviesUseCase().collect{ movies ->
+                    _uiState.value = HomeUiState.Success(movies)
+                }
+            }catch (e: Exception)
+            {
+                _uiState.value = HomeUiState.Error(e.message ?: "Erro ao carregar filmes")
             }
         }
     }

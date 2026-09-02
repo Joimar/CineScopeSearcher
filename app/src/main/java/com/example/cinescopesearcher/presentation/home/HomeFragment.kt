@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.cinescopesearcher.R
 import com.example.cinescopesearcher.data.local.MovieDatabase
 import com.example.cinescopesearcher.data.remote.RetrofitClient
@@ -22,6 +23,7 @@ import com.example.cinescopesearcher.data.repository.MovieRepositoryImpl
 import com.example.cinescopesearcher.databinding.FragmentHomeBinding
 import com.example.cinescopesearcher.domain.repository.MovieRepository
 import com.example.cinescopesearcher.domain.usecases.GetPopularMoviesUseCase
+import com.example.cinescopesearcher.presentation.home.adapter.MovieAdapter
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
@@ -69,6 +71,14 @@ class HomeFragment : androidx.fragment.app.Fragment() {
         }
     }
 
+    // Instância do Adapter
+    private val popularMoviesAdapter by lazy{
+        MovieAdapter{movie ->
+            // Ação ao clicar no filme (Ex: abrir tela de detalhes)
+            Toast.makeText(requireContext(), "Clicou em: ${movie.title}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -85,6 +95,7 @@ class HomeFragment : androidx.fragment.app.Fragment() {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?)
     {
@@ -104,6 +115,13 @@ class HomeFragment : androidx.fragment.app.Fragment() {
                 }
             }
         }
+    }
+
+    private fun setupRecyclerView()
+    {
+        // Configura a lista em formato horizontal ou de grade
+
+       
     }
 
     private fun renderUiState(state: HomeUiState)
@@ -126,6 +144,16 @@ class HomeFragment : androidx.fragment.app.Fragment() {
                 {
                     binding.progressBar.visibility = View.GONE
                     Toast.makeText(requireContext(), "Sucesso", Toast.LENGTH_LONG).show()
+
+                    // Pega o primeiro filme retornado pela API/Room para testar no CardView
+
+                    val firstMovie = state.popularMovies.firstOrNull()
+
+                    firstMovie?.let { movie ->
+                        binding.tvTestTitle.text = movie.title
+                        binding.tvTestRating.text = "★ ${movie.voteAverage}"
+                        movie.posterUrl
+                    }
                 }
         }
     }
