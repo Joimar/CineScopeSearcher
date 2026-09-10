@@ -101,8 +101,18 @@ class HomeFragment : androidx.fragment.app.Fragment() {
     {
         super.onViewCreated(view, savedInstanceState)
         // Criar as dependências manualmente
+        setupRecyclerView()
+        observeUiState()
+    }
 
-       observeUiState()
+    private fun setupRecyclerView()
+    {
+        // Configura a lista em formato horizontal ou de grade
+        binding.rvPopularMovies.apply {
+            adapter = popularMoviesAdapter
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        }
+
     }
 
     private fun observeUiState()
@@ -115,13 +125,6 @@ class HomeFragment : androidx.fragment.app.Fragment() {
                 }
             }
         }
-    }
-
-    private fun setupRecyclerView()
-    {
-        // Configura a lista em formato horizontal ou de grade
-
-       
     }
 
     private fun renderUiState(state: HomeUiState)
@@ -145,15 +148,9 @@ class HomeFragment : androidx.fragment.app.Fragment() {
                     binding.progressBar.visibility = View.GONE
                     Toast.makeText(requireContext(), "Sucesso", Toast.LENGTH_LONG).show()
 
-                    // Pega o primeiro filme retornado pela API/Room para testar no CardView
+                    // Submete a lista para o Adapter atualizar a tela!
+                    popularMoviesAdapter.submitList(state.popularMovies)
 
-                    val firstMovie = state.popularMovies.firstOrNull()
-
-                    firstMovie?.let { movie ->
-                        binding.tvTestTitle.text = movie.title
-                        binding.tvTestRating.text = "★ ${movie.voteAverage}"
-                        movie.posterUrl
-                    }
                 }
         }
     }
